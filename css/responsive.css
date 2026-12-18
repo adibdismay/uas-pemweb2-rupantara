@@ -1,0 +1,149 @@
+/* =====================================================================
+   RUPANTARA — responsive.css
+   Prioritas desktop (NIM ganjil), tetap responsif:
+   ≥1280 desktop lebar · 1024–1279 desktop · 768–1023 tablet (sidebar jadi drawer)
+   ≤767 mobile (bottom nav, tabel jadi kartu) · ≤420 mobile kecil
+   ===================================================================== */
+
+/* ---------- Desktop lebar: manfaatkan ruang ---------- */
+@media (min-width: 1440px) {
+  .view { padding: var(--sp-10) var(--sp-10) var(--sp-8); }
+  .topbar { padding: 0 var(--sp-10); }
+}
+
+/* ---------- Desktop sempit ---------- */
+@media (max-width: 1279px) {
+  .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dash-mid { grid-template-columns: 1fr 1fr; }
+  .scenario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split--wide { grid-template-columns: minmax(0, 1fr) 340px; }
+  .profile { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1100px) {
+  .split, .split--wide { grid-template-columns: 1fr; }
+  .summary-card { position: static; }
+  .dash-top { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Tablet: sidebar menjadi drawer ---------- */
+@media (max-width: 1023px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform var(--t-slow) var(--ease);
+    box-shadow: var(--shadow-lg);
+  }
+  body.drawer-open .sidebar { transform: none; }
+  body.drawer-open { overflow: hidden; }
+  .main { margin-left: 0; }
+  .topbar { padding: 0 var(--sp-5); }
+  .topbar .topbar__menu { display: inline-grid; }
+  .view { padding: var(--sp-6) var(--sp-5); }
+  .app-footer { padding: var(--sp-5); }
+  .dash-mid, .dash-bottom { grid-template-columns: 1fr; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  :root { --topbar-h: 60px; }
+  body { font-size: var(--fs-md); }
+  .topbar { gap: var(--sp-2); padding: 0 var(--sp-3); }
+  .topbar .topbar__brand { display: inline-flex; }
+  .topbar__titles { display: none; }
+  .topbar__actions { margin-left: auto; }
+  .balance-chip { padding-left: 12px; height: 40px; }
+  .balance-chip__label { display: none; }
+  .topbar .avatar { display: none; }
+
+  .view { padding: var(--sp-5) var(--sp-4) calc(var(--sp-6) + 72px); }
+  .app-footer { padding: var(--sp-4) var(--sp-4) 92px; flex-direction: column; }
+  .page { gap: var(--sp-5); }
+  .page-head__title { font-size: var(--fs-xl); }
+  .card { padding: var(--sp-5) var(--sp-4); border-radius: var(--r-lg); }
+  .card--flush { padding: 0; }
+  .card--flush > .card__bar { padding: var(--sp-4); }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 20px -12px rgba(0, 0, 0, .2);
+  }
+  .bottom-nav a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 52px; border-radius: var(--r); font-size: .6875rem; font-weight: 700; color: var(--muted);
+  }
+  .bottom-nav a.is-active { color: var(--primary); background: var(--primary-soft); }
+  .toast-root { right: 12px; left: 12px; bottom: 84px; width: auto; }
+
+  .tabs { width: 100%; }
+  .tab { flex: 1 0 auto; justify-content: center; padding: 0 var(--sp-3); }
+
+  .inline-form { flex-direction: column; align-items: stretch; }
+  .inline-form .btn { margin-top: 0; }
+  .detail-list { grid-template-columns: 1fr; }
+  .pay-bar { flex-direction: column; align-items: stretch; }
+  .pay-bar .btn { width: 100%; }
+  .method-card__box { grid-template-columns: auto 1fr; }
+  .method-card__fee { grid-column: 2; }
+
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .kpi { padding: var(--sp-4); }
+  .kpi__value { font-size: var(--fs-lg); }
+  .balance-card__amount { font-size: 2rem; }
+  .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-1); }
+  .quick { padding: var(--sp-3) 2px; }
+  .quick__icon { width: 46px; height: 46px; border-radius: 14px; }
+  .quick__desc { display: none; }
+  .quick__label { font-size: var(--fs-xs); }
+  .promo__slide { padding: var(--sp-5) var(--sp-5) 68px; }
+  .promo__art { display: none; }
+  .bars__item { grid-template-columns: 96px 1fr; }
+  .bars__value { grid-column: 1 / -1; text-align: left; }
+  .scenario-grid { grid-template-columns: 1fr; }
+  .profile__stats { flex-wrap: wrap; gap: var(--sp-4); }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .package-card__box { grid-template-columns: 64px 1fr; }
+  .package-card__price { grid-column: 2; }
+  .phone-input .input { padding-right: 140px; }
+  .toolbar { padding: var(--sp-4); }
+  .toolbar .field--inline, .toolbar .select { width: 100%; }
+  .segmented { width: 100%; }
+  .segmented__btn { flex: 1; }
+  .page-head .btn { width: 100%; }
+
+  /* Tabel menjadi kartu */
+  .table--responsive thead { display: none; }
+  .table--responsive, .table--responsive tbody, .table--responsive tr, .table--responsive td { display: block; width: 100%; }
+  .table--responsive tr { position: relative; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); }
+  .table--responsive tbody tr:last-child { border-bottom: 0; }
+  .table--responsive td { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: 6px 0; border: 0; text-align: right; }
+  .table--responsive td::before { content: attr(data-label); font-size: var(--fs-xs); font-weight: 600; color: var(--muted); text-align: left; flex-shrink: 0; }
+  .table--responsive td.col-check { width: 100%; text-align: right; }
+  .table--responsive td.col-actions::before { content: none; }
+  .table--responsive td > .cell-stack { text-align: right; }
+  .table--responsive td.col-actions { justify-content: flex-end; width: 100%; padding-top: var(--sp-2); }
+  .table--responsive .tx-cell { text-align: left; }
+  .table--responsive td[data-label='Layanan']::before { content: none; }
+
+  /* Modal menjadi bottom sheet */
+  .modal-overlay { padding: 0; place-items: end center; }
+  .modal { max-height: 92vh; border-radius: var(--r-xl) var(--r-xl) 0 0; max-width: none !important; animation: sheet-in var(--t-slow) var(--ease); }
+  .modal__footer { border-radius: 0; padding-bottom: calc(var(--sp-4) + env(safe-area-inset-bottom)); }
+  .modal__footer .btn { flex: 1 1 auto; }
+  .modal__header, .modal__body, .modal__footer { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  .receipt__total { font-size: var(--fs-2xl); }
+  .pay-code__value { font-size: 1.25rem; }
+  @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
+}
+
+@media (max-width: 420px) {
+  .balance-chip__value { font-size: var(--fs-xs); }
+  .product-grid { gap: var(--sp-2); }
+  .product-card__value { font-size: var(--fs-lg); }
+  .preset-grid { grid-template-columns: repeat(2, 1fr); }
+  .balance-check { grid-template-columns: 1fr; }
+}

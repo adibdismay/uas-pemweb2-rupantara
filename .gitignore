@@ -1,0 +1,73 @@
+# Video & rekaman (dikirim terpisah, jangan di-push ke GitHub)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.wmv
+*.flv
+*.mpg
+*.mpeg
+*.wav
+*.mp3
+*.aac
+*.m4a
+*.flac
+*.srt
+RUPANTARA_DELIVERABLES/
+raw_recording*/
+rekaman*/
+
+# Dependensi & cache
+node_modules/
+.npm/
+.cache/
+.parcel-cache/
+.eslintcache
+__pycache__/
+*.pyc
+
+# Credential & rahasia
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.json
+.npmrc
+
+# Arsip & file sementara
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Log
+*.log
+npm-debug.log*
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Artefak tool
+.claude/
+playwright-report/
+test-results/

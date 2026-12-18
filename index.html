@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rupantara — Satu Platform, Semua Pembayaran. Simulasi pembayaran tagihan PLN, PDAM, internet, seminar, SPP, pulsa, dan paket data.">
+  <meta name="theme-color" content="#0F766E">
+  <title>Rupantara · Satu Platform, Semua Pembayaran.</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Terapkan tema sebelum render agar tidak berkedip (flash) -->
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('rupantara.state.v1') || 'null');
+        var t = s && s.prefs && s.prefs.theme;
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* abaikan */ }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Lewati ke konten utama</a>
+
+  <div class="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <a href="#/beranda" class="brand" aria-label="Rupantara — ke Beranda">
+        <span data-logo="38"></span>
+        <span class="brand__text">
+          <span class="brand__name">Rupantara</span>
+          <span class="brand__tag">Satu Platform, Semua Pembayaran.</span>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <p class="nav__group">Utama</p>
+        <a href="#/beranda" class="nav__link" data-nav="beranda" data-icon="home">Beranda</a>
+
+        <p class="nav__group">Layanan</p>
+        <a href="#/tagihan/pln" class="nav__link" data-nav="tagihan" data-icon="receipt">Tagihan</a>
+        <a href="#/spp" class="nav__link" data-nav="spp" data-icon="graduation">Pembayaran SPP</a>
+        <a href="#/pulsa" class="nav__link" data-nav="pulsa" data-icon="smartphone">Pulsa &amp; Paket Data</a>
+
+        <p class="nav__group">Aktivitas</p>
+        <a href="#/riwayat" class="nav__link" data-nav="riwayat" data-icon="history">Riwayat Transaksi</a>
+        <a href="#/panduan" class="nav__link" data-nav="panduan" data-icon="book">Data Simulasi</a>
+      </nav>
+
+      <div class="sidebar__foot">
+        <div class="sim-card">
+          <p class="sim-card__title" data-icon="shield" data-icon-size="16">Mode Simulasi</p>
+          <p class="sim-card__text">Seluruh transaksi fiktif. Tidak ada uang sungguhan yang berpindah.</p>
+          <button type="button" class="btn btn--ghost btn--sm btn--block" data-reset-demo data-icon="refresh" data-icon-size="16">Reset data demo</button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- ================= KONTEN ================= -->
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn topbar__menu" id="menu-toggle" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+        <a href="#/beranda" class="topbar__brand" aria-label="Rupantara"><span data-logo="30"></span></a>
+        <div class="topbar__titles">
+          <p class="topbar__crumb"><span>Rupantara</span> / <span id="topbar-crumb">Beranda</span></p>
+          <p class="topbar__title" id="topbar-title">Beranda</p>
+        </div>
+        <div class="topbar__actions">
+          <button type="button" class="balance-chip" data-open-topup aria-label="Saldo simulasi, klik untuk isi saldo">
+            <span class="balance-chip__label" data-icon="wallet" data-icon-size="16">Saldo</span>
+            <span class="balance-chip__value mono" data-shell-balance>Rp 0</span>
+            <span class="balance-chip__plus" data-icon="plus" data-icon-size="14"></span>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema"></button>
+          <span class="avatar" title="Pengguna Demo" aria-label="Pengguna Demo">PD</span>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <noscript>
+          <div class="card" style="margin:24px">Rupantara membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</div>
+        </noscript>
+      </main>
+
+      <footer class="app-footer">
+        <span>© 2026 Rupantara · UAS Pemrograman Web II</span>
+        <span>Semua transaksi adalah simulasi — tanpa uang sungguhan.</span>
+      </footer>
+    </div>
+
+    <!-- ================= BOTTOM NAV (mobile) ================= -->
+    <nav class="bottom-nav" aria-label="Navigasi cepat">
+      <a href="#/beranda" data-nav="beranda" data-icon="home"><span>Beranda</span></a>
+      <a href="#/tagihan/pln" data-nav="tagihan" data-icon="receipt"><span>Tagihan</span></a>
+      <a href="#/spp" data-nav="spp" data-icon="graduation"><span>SPP</span></a>
+      <a href="#/pulsa" data-nav="pulsa" data-icon="smartphone"><span>Pulsa</span></a>
+      <a href="#/riwayat" data-nav="riwayat" data-icon="history"><span>Riwayat</span></a>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+  <!-- Library opsional (CDN). Aplikasi tetap berjalan bila offline: QR memakai pola cadangan. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
+
+  <!-- Urutan penting: util & data -> state -> validasi -> UI -> alur bayar -> halaman -> router -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/receipt.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/payment.js" defer></script>
+  <script src="js/spp.js" defer></script>
+  <script src="js/pulsa.js" defer></script>
+  <script src="js/history.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/guide.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
